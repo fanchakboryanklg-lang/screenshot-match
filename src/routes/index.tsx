@@ -1,23 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Header } from "@/components/site/Header";
+import { Hero } from "@/components/site/Hero";
+import { Services, Extras, Journey, Offers, Method, Why, Faq } from "@/components/site/Sections";
+import { Contact } from "@/components/site/Contact";
+import { Footer, WhatsAppFab } from "@/components/site/Footer";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "Kora Digital | Création de sites web, boutiques et solutions WhatsApp";
+const description = "Kora Digital accompagne les entreprises et commerçants dans la création de sites web, boutiques en ligne, parcours WhatsApp Business et maintenance digitale.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Services />
+        <Extras />
+        <Journey />
+        <Offers />
+        <Method />
+        <Why />
+        <Faq />
+        <Contact />
+      </main>
+      <Footer />
+      <WhatsAppFab />
+    </>
   );
 }

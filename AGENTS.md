@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Agency details (WhatsApp number, email, legal links) live only in src/config/site.ts; empty values are hidden in the UI, never invented.
+- Site copy/data in src/components/site/content.ts; sections are components in src/components/site/. Single-page site with anchor navigation.
+- Quote form has no backend: it validates client-side (src/lib/quote.ts) and opens a prefilled WhatsApp link.
