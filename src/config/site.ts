@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Kora Digital",
   tagline: "Sites web, parcours WhatsApp & maintenance",
   // International format without "+" or spaces, e.g. "235XXXXXXXX". Empty = WhatsApp buttons open WhatsApp without a recipient.
-  whatsappNumber: "",
+  whatsappNumber: "23568396769",
   email: "",
   phone: "",
   address: "",
