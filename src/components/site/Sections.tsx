@@ -1,33 +1,73 @@
 import { useState } from "react";
-import { ArrowRight, Check, Info, Search, MessageCircle, ClipboardCheck, ShieldCheck, Compass, FileText, Layers, Plus, Globe, Server, KeyRound, Database, UserCog } from "lucide-react";
-import { coreServices, extraServices, offers, steps, faqs } from "./content";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Info, MessageCircle, Plus } from "lucide-react";
+import { coreServices, extraServices, offers, steps, faqs, problems } from "./content";
 import { Reveal, SectionHead } from "./Reveal";
 import { cn } from "@/lib/utils";
+import { Photo, PortfolioGrid, ServiceVisual, photos } from "./Visuals";
+import { whatsappUrl } from "@/config/site";
+
+export function Problems() {
+  return (
+    <section id="problemes" className="mx-auto max-w-[90rem] px-5 py-20 sm:px-8 lg:py-28">
+      <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+        <SectionHead eyebrow="Partir de votre réalité" title="Qu'est-ce qui freine votre activité aujourd'hui ?" />
+        <p className="max-w-xl text-base leading-relaxed text-muted-foreground lg:ml-auto">Vous n'avez pas besoin d'une solution compliquée. Vous avez besoin de répondre à un problème concret, avec le bon outil et un périmètre clair.</p>
+      </div>
+      <div className="mt-12 border-t border-night/20">
+        {problems.map((problem, i) => (
+          <Reveal key={problem.number} delay={i * 45}>
+            <article className="grid gap-5 border-b border-border py-7 md:grid-cols-[2.5rem_11rem_minmax(0,1fr)] md:items-center lg:grid-cols-[3rem_15rem_minmax(0,1fr)_auto] lg:gap-8">
+              <span className="text-xs font-bold text-primary">{problem.number}</span>
+              <div className="aspect-[16/9] overflow-hidden md:aspect-[4/3]"><Photo src={photos[problem.photo]} alt={problem.title} /></div>
+              <div className="min-w-0">
+                <h3 className="max-w-2xl text-xl font-extrabold leading-snug tracking-tight">« {problem.title} »</h3>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{problem.explanation}</p>
+                <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-primary">{problem.solution}</p>
+              </div>
+              <a href={`#service-${problem.serviceId}`} className="group inline-flex w-fit items-center gap-2 text-sm font-bold lg:col-start-4">Découvrir la solution <ArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1" /></a>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function Services() {
   return (
-    <section id="services" className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-      <SectionHead eyebrow="Services prioritaires" title="Des solutions digitales pensées pour votre activité." sub="Des outils simples et professionnels pour présenter vos offres, faciliter les commandes et maintenir votre activité en ligne." />
-      <div className="mt-14 grid gap-5 md:grid-cols-2">
-        {coreServices.map((s, i) => {
-          const wa = s.id === "whatsapp";
+    <section id="services" className="border-y border-border bg-card">
+      <div className="mx-auto max-w-[90rem] px-5 py-20 sm:px-8 lg:py-28">
+        <SectionHead eyebrow="Nos solutions" title="Le bon outil pour chaque besoin." sub="Chaque projet part de votre activité : ce que vous vendez, la manière dont vos clients vous contactent et ce qui doit devenir plus simple." />
+      </div>
+      <div>
+        {coreServices.map((service, i) => {
+          const dark = service.id === "whatsapp";
           return (
-            <Reveal key={s.id} delay={i * 80}>
-              <article className={cn("group flex h-full flex-col rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-8", i === 0 ? "border-night bg-night text-night-foreground" : "border-border bg-card shadow-soft")}>
-                <div className="flex items-start justify-between gap-4">
-                  <span className={cn("grid size-12 place-items-center rounded-2xl", wa ? "bg-success/15 text-success" : i === 0 ? "bg-primary text-primary-foreground" : "bg-accent text-accent-foreground")}><s.icon className="size-6" /></span>
-                  <span className={cn("text-sm font-bold", i === 0 ? "text-night-foreground/40" : "text-muted-foreground/50")}>0{i + 1}</span>
+            <article id={`service-${service.id}`} key={service.id} className={cn("scroll-mt-24 border-t border-border", dark ? "border-night-foreground/15 bg-night text-night-foreground" : i % 2 ? "bg-background" : "bg-card")}>
+              <div className="mx-auto grid max-w-[90rem] gap-9 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-20 lg:py-24">
+                <Reveal className={cn("min-w-0", i % 2 === 1 && "lg:order-2")}><ServiceVisual id={service.id} /></Reveal>
+                <div className={cn("min-w-0", i % 2 === 1 && "lg:order-1")}>
+                  <Reveal delay={80}>
+                    <p className={cn("text-xs font-bold uppercase tracking-[0.18em]", dark ? "text-success" : "text-primary")}>0{i + 1} — Solution</p>
+                    <h3 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.035em] sm:text-4xl">{service.title}</h3>
+                    <p className={cn("mt-5 border-l-2 pl-4 text-sm font-semibold leading-relaxed", dark ? "border-success text-night-foreground/80" : "border-primary text-foreground/80")}>{service.problem}</p>
+                    <p className={cn("mt-5 leading-relaxed", dark ? "text-night-foreground/65" : "text-muted-foreground")}>{service.desc}</p>
+                    <ul className="mt-7 grid gap-x-5 gap-y-3 sm:grid-cols-2">
+                      {service.benefits.map((benefit) => <li key={benefit} className={cn("flex items-start gap-2 border-t pt-3 text-sm font-semibold", dark ? "border-night-foreground/15" : "border-border")}><Check className={cn("mt-0.5 size-4 shrink-0", dark ? "text-success" : "text-primary")} />{benefit}</li>)}
+                    </ul>
+                    <details className={cn("group mt-7 border-y py-4", dark ? "border-night-foreground/15" : "border-border")}>
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold">Voir les prestations incluses <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" /></summary>
+                      <ul className="mt-4 grid gap-2 sm:grid-cols-2">{service.items.map((item) => <li key={item} className={cn("text-xs leading-relaxed", dark ? "text-night-foreground/65" : "text-muted-foreground")}>— {item}</li>)}</ul>
+                    </details>
+                    <p className={cn("mt-5 text-xs", dark ? "text-night-foreground/50" : "text-muted-foreground")}>Pour : {service.position}</p>
+                    <div className="mt-7 flex flex-col gap-4 min-[420px]:flex-row min-[420px]:items-center">
+                      <a href={whatsappUrl(`Bonjour Kora Digital, je souhaite échanger au sujet de : ${service.title}. Voici mon besoin : `)} target="_blank" rel="noopener noreferrer" className={cn("inline-flex min-h-11 items-center justify-center gap-2 px-5 py-3 text-sm font-bold", dark ? "bg-success text-success-foreground" : "bg-night text-night-foreground")}><MessageCircle className="size-4" /> Parler de cette solution</a>
+                      <a href="#contact" data-service={service.title} className={cn("inline-flex items-center justify-center gap-2 text-sm font-bold", dark ? "text-night-foreground" : "text-primary")}>Demander un devis <ArrowUpRight className="size-4" /></a>
+                    </div>
+                  </Reveal>
                 </div>
-                <h3 className="mt-6 text-xl font-bold tracking-tight">{s.title}</h3>
-                <p className={cn("mt-2 leading-relaxed", i === 0 ? "text-night-foreground/70" : "text-muted-foreground")}>{s.desc}</p>
-                <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
-                  {s.items.map((it) => (
-                    <li key={it} className="flex gap-2 text-sm"><Check className={cn("mt-0.5 size-4 shrink-0", wa || i === 0 ? "text-success" : "text-primary")} />{it}</li>
-                  ))}
-                </ul>
-                <p className={cn("mt-auto pt-7 text-xs font-semibold uppercase tracking-wider", i === 0 ? "text-night-foreground/50" : "text-muted-foreground")}>{s.position}</p>
-              </article>
-            </Reveal>
+              </div>
+            </article>
           );
         })}
       </div>
@@ -35,63 +75,35 @@ export function Services() {
   );
 }
 
-export function Extras() {
+export function Portfolio() {
   return (
-    <section className="border-y border-border bg-card">
-      <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHead eyebrow="Services complémentaires" title="Des services complémentaires pour aller plus loin." sub="Chaque prestation est étudiée selon votre situation, avec ses conditions et ses limites indiquées clairement." />
-          </div>
-          <div className="divide-y divide-border rounded-3xl border border-border">
-            {extraServices.map((s, i) => (
-              <Reveal key={s.id} delay={i * 50}>
-                <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-5 p-6 transition hover:bg-muted/60 sm:p-7">
-                  <span className="grid size-11 place-items-center rounded-xl border border-border bg-background"><s.icon className="size-5 text-primary" /></span>
-                  <div className="min-w-0">
-                    <h3 className="font-bold">{s.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                    <p className="mt-3 inline-flex items-start gap-1.5 rounded-lg bg-muted px-2.5 py-1.5 text-xs font-medium text-muted-foreground"><Info className="mt-px size-3.5 shrink-0" />{s.note}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+    <section id="realisations" className="mx-auto max-w-[90rem] px-5 py-20 sm:px-8 lg:py-28">
+      <div className="grid gap-7 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+        <SectionHead eyebrow="Démonstrations visuelles" title="Voir concrètement ce que nous pouvons construire." />
+        <div className="border-l-2 border-primary pl-4 text-sm leading-relaxed text-muted-foreground lg:mb-1">Ces exemples sont des projets conceptuels créés pour présenter nos approches. Ils ne sont pas présentés comme des réalisations clients et n'affichent aucun résultat commercial fictif.</div>
       </div>
+      <PortfolioGrid />
     </section>
   );
 }
 
-const journey = [
-  { icon: Search, title: "Découverte", desc: "Le client consulte le catalogue, découvre les produits ou les services et accède aux informations nécessaires.", visual: ["Catalogue", "Fiche produit", "Informations"] },
-  { icon: MessageCircle, title: "Contact ou commande", desc: "Il sélectionne son produit ou service et contacte l'entreprise via WhatsApp grâce à un parcours simplifié.", visual: ["Produit choisi", "Message prérempli", "Envoi WhatsApp"] },
-  { icon: ClipboardCheck, title: "Confirmation et organisation", desc: "L'entreprise reçoit la demande, confirme les informations et organise le suivi de la commande.", visual: ["Demande reçue", "Confirmée", "Suivi organisé"] },
-];
-
-export function Journey() {
+export function Extras() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-      <SectionHead center eyebrow="Le parcours client" title="De la découverte à la commande, simplement." sub="Voici comment vos clients passent de la consultation à une demande prête à traiter." />
-      <div className="relative mt-16 grid gap-6 lg:grid-cols-3">
-        <div className="absolute left-[16%] right-[16%] top-7 hidden h-px border-t-2 border-dashed border-border lg:block" aria-hidden="true" />
-        {journey.map((j, i) => (
-          <Reveal key={j.title} delay={i * 120}>
-            <div className="relative text-center">
-              <span className={cn("relative mx-auto grid size-14 place-items-center rounded-2xl shadow-soft", i === 1 ? "bg-success text-success-foreground" : "bg-night text-night-foreground")}><j.icon className="size-6" /></span>
-              <p className="mt-5 text-xs font-bold uppercase tracking-widest text-primary">Étape {i + 1}</p>
-              <h3 className="mt-2 text-lg font-bold">{j.title}</h3>
-              <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">{j.desc}</p>
-              <div className="mx-auto mt-6 max-w-xs space-y-2 rounded-2xl border border-border bg-card p-4 text-left shadow-soft">
-                {j.visual.map((v, k) => (
-                  <div key={v} className="flex items-center gap-2.5 rounded-lg bg-muted/70 px-3 py-2 text-xs font-semibold">
-                    <span className={cn("size-2 rounded-full", k === j.visual.length - 1 ? "bg-success" : "bg-primary/60")} />{v}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        ))}
+    <section className="border-y border-border bg-card">
+      <div className="mx-auto grid max-w-[90rem] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:py-24">
+        <div className="lg:sticky lg:top-28 lg:self-start"><SectionHead eyebrow="Services complémentaires" title="Faire évoluer votre présence, sans dispersion." sub="Chaque prestation est étudiée selon votre situation, avec ses conditions et ses limites indiquées clairement." /></div>
+        <div className="border-t border-night/20">
+          {extraServices.map((service) => (
+            <details key={service.id} className="group border-b border-border py-5">
+              <summary className="grid cursor-pointer list-none grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3">
+                <service.icon className="size-5 text-primary" />
+                <h3 className="text-base font-extrabold sm:text-lg">{service.title}</h3>
+                <Plus className="size-5 shrink-0 text-primary transition-transform group-open:rotate-45" />
+              </summary>
+              <div className="pl-8 pr-6 pt-4"><p className="text-sm leading-relaxed text-muted-foreground">{service.desc}</p><p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"><Info className="mt-0.5 size-3.5 shrink-0 text-primary" />{service.note}</p><a href="#contact" data-service={service.title} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary">Échanger sur ce besoin <ArrowUpRight className="size-4" /></a></div>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -100,96 +112,61 @@ export function Journey() {
 export function Offers() {
   return (
     <section id="offres" className="bg-night text-night-foreground">
-      <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-        <Reveal className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-success">Offres</p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">Des offres adaptées à votre niveau de développement.</h2>
-          <p className="mt-4 text-lg text-night-foreground/65">Le contenu exact de chaque offre (pages, produits, révisions, interventions) est défini dans un devis écrit selon votre besoin réel.</p>
+      <div className="mx-auto max-w-[90rem] px-5 py-20 sm:px-8 lg:py-28">
+        <Reveal className="grid gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+          <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-success">Offres</p><h2 className="mt-4 max-w-2xl text-3xl font-extrabold tracking-[-0.035em] sm:text-5xl">Un point de départ, adapté à votre réalité.</h2></div>
+          <p className="max-w-xl text-sm leading-relaxed text-night-foreground/65 lg:ml-auto">Le contenu exact de chaque offre — pages, produits, révisions et interventions — est défini dans un devis écrit selon votre besoin réel. Aucun prix standard ne remplace cette analyse.</p>
         </Reveal>
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
-          {offers.map((o, i) => (
-            <Reveal key={o.name} delay={i * 60} className={i < 3 ? "lg:col-span-2" : "lg:col-span-3"}>
-              <article className={cn("flex h-full flex-col rounded-3xl border p-7 transition hover:-translate-y-1", o.featured ? "border-primary bg-primary text-primary-foreground" : "border-night-foreground/10 bg-night-foreground/[0.04] hover:border-night-foreground/25")}>
-                <p className={cn("text-xs font-semibold uppercase tracking-wider", o.featured ? "text-primary-foreground/75" : "text-night-foreground/50")}>Pour : {o.target}</p>
-                <h3 className="mt-3 text-xl font-bold">{o.name}</h3>
-                <p className={cn("mt-2 text-sm", o.featured ? "text-primary-foreground/80" : "text-night-foreground/65")}>{o.desc}</p>
-                <ul className="mt-6 space-y-2.5 text-sm">
-                  {o.items.map((it) => <li key={it} className="flex gap-2"><Check className={cn("mt-0.5 size-4 shrink-0", o.featured ? "text-primary-foreground" : "text-success")} />{it}</li>)}
-                </ul>
-                <a href="#contact" data-offer={o.name} className={cn("mt-auto inline-flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition", "mt-8", o.featured ? "bg-background text-foreground hover:bg-background/90" : "bg-night-foreground/10 hover:bg-night-foreground/20")}>
-                  Demander un devis <ArrowRight className="size-4" />
-                </a>
+        <div className="mt-12 border-t border-night-foreground/20">
+          {offers.map((offer, i) => (
+            <Reveal key={offer.name} delay={i * 40}>
+              <article className={cn("grid gap-5 border-b py-7 lg:grid-cols-[3rem_0.85fr_1.15fr_auto] lg:items-center lg:gap-8", offer.featured ? "border-primary" : "border-night-foreground/15")}>
+                <span className={cn("text-xs font-bold", offer.featured ? "text-success" : "text-night-foreground/40")}>0{i + 1}</span>
+                <div><p className="text-[10px] font-bold uppercase tracking-[0.12em] text-night-foreground/45">Pour : {offer.target}</p><h3 className="mt-2 text-xl font-extrabold tracking-tight">{offer.name}</h3><p className="mt-2 text-sm text-night-foreground/60">{offer.desc}</p></div>
+                <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-night-foreground/75">{offer.items.map((item) => <li key={item} className="flex items-center gap-1.5"><span className="size-1 bg-success" />{item}</li>)}</ul>
+                <a href="#contact" data-offer={offer.name} className="group inline-flex w-fit items-center gap-2 text-sm font-bold text-night-foreground">Demander un devis <ArrowUpRight className="size-4 text-success transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></a>
               </article>
             </Reveal>
           ))}
         </div>
-        <p className="mt-10 flex max-w-3xl gap-2.5 text-sm text-night-foreground/60"><Info className="mt-0.5 size-4 shrink-0" />Le nom de domaine, l'hébergement, les licences, les SMS, les passerelles de paiement et la publicité constituent des dépenses tierces distinctes, sauf inclusion explicite dans le devis.</p>
+        <p className="mt-8 flex max-w-4xl gap-2.5 text-xs leading-relaxed text-night-foreground/50"><Info className="mt-0.5 size-4 shrink-0" />Nom de domaine, hébergement, licences, SMS, passerelles de paiement et publicité sont des dépenses tierces distinctes, sauf inclusion explicite dans le devis.</p>
       </div>
     </section>
   );
 }
 
 export function Method() {
-  const transparency = [
-    { icon: Globe, label: "Propriété du domaine" },
-    { icon: Server, label: "Hébergement" },
-    { icon: UserCog, label: "Comptes" },
-    { icon: Database, label: "Données" },
-    { icon: KeyRound, label: "Accès clients" },
-  ];
   return (
-    <section id="methode" className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-      <SectionHead eyebrow="Méthode" title="Une méthode claire, du premier échange à la livraison." />
-      <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-border bg-border md:grid-cols-2 lg:grid-cols-4">
-        {steps.map((s, i) => (
-          <li key={s.n} className="bg-card p-7">
-            <Reveal delay={i * 80}>
-              <span className="text-4xl font-extrabold text-primary/20">{s.n}</span>
-              <h3 className="mt-4 font-bold">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-            </Reveal>
+    <section id="methode" className="mx-auto max-w-[90rem] px-5 py-20 sm:px-8 lg:py-28">
+      <SectionHead eyebrow="Méthode & accompagnement" title="Votre projet, simplement et efficacement." sub="Un déroulé lisible, des validations utiles et des responsabilités définies avant de commencer." />
+      <ol className="mt-12 border-t border-night/20 lg:grid lg:grid-cols-5">
+        {steps.map((step, i) => (
+          <li key={step.n} className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-b border-border py-6 lg:block lg:border-b-0 lg:border-r lg:px-5 lg:py-8 lg:first:pl-0 lg:last:border-r-0">
+            <span className="text-xs font-bold text-primary">{step.n}</span>
+            <div><h3 className="text-base font-extrabold leading-snug lg:mt-8">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.desc}</p></div>
+            {i < steps.length - 1 && <span className="absolute -bottom-px left-0 h-px w-10 bg-primary lg:-right-px lg:bottom-auto lg:left-auto lg:top-0 lg:h-10 lg:w-px" />}
           </li>
         ))}
       </ol>
-      <Reveal className="mt-8">
-        <div className="flex flex-col gap-6 rounded-3xl border border-success/30 bg-success/[0.07] p-7 lg:flex-row lg:items-center">
-          <div className="flex items-start gap-4 lg:max-w-sm">
-            <ShieldCheck className="size-7 shrink-0 text-success" />
-            <div>
-              <h3 className="font-bold">Notre engagement de transparence</h3>
-              <p className="mt-1 text-sm text-muted-foreground">Qui possède quoi, qui paie quoi et comment récupérer vos accès et vos données : tout est écrit avant de commencer.</p>
-            </div>
-          </div>
-          <ul className="flex flex-wrap gap-2 lg:ml-auto">
-            {transparency.map((t) => <li key={t.label} className="flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-sm font-medium"><t.icon className="size-4 text-success" />{t.label}</li>)}
-          </ul>
-        </div>
-      </Reveal>
     </section>
   );
 }
 
 export function Why() {
-  const items = [
-    { icon: Compass, title: "Adapté aux petites entreprises", desc: "Des solutions pensées pour les réalités, les moyens et le rythme des commerçants et PME." },
-    { icon: Layers, title: "Un accompagnement technique clair", desc: "Des explications simples, des interlocuteurs identifiés et une formation à vos outils." },
-    { icon: FileText, title: "Des prestations cadrées", desc: "Livrables, délais, révisions et exclusions définis par écrit : pas de mauvaise surprise." },
-    { icon: ArrowRight, title: "Une approche progressive", desc: "Commencer par l'essentiel, puis évoluer selon vos besoins, sans complexité inutile." },
-  ];
   return (
     <section className="border-y border-border bg-card">
-      <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-        <SectionHead center eyebrow="Pourquoi nous" title="Pourquoi choisir Kora Digital ?" />
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((it, i) => (
-            <Reveal key={it.title} delay={i * 70}>
-              <div className="h-full rounded-3xl bg-background p-7 transition hover:shadow-soft">
-                <it.icon className="size-6 text-primary" />
-                <h3 className="mt-5 font-bold">{it.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{it.desc}</p>
-              </div>
-            </Reveal>
-          ))}
+      <div className="mx-auto grid max-w-[90rem] lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="relative min-h-[24rem] overflow-hidden lg:min-h-full"><Photo src={photos.portrait} alt="Entrepreneuse africaine dans un portrait professionnel" className="object-[center_25%]" /><p className="absolute bottom-4 left-4 bg-card px-3 py-2 text-[10px] font-bold uppercase tracking-wider">Des solutions humaines, des outils utiles</p></div>
+        <div className="px-5 py-16 sm:px-8 lg:p-20">
+          <SectionHead eyebrow="Un cadre de confiance" title="Vous savez ce que nous faisons. Et ce que vous possédez." sub="Notre rôle n'est pas de vous enfermer dans un outil, mais de construire une présence digitale que vous comprenez et pouvez faire évoluer." />
+          <div className="mt-9 grid gap-6 sm:grid-cols-3">
+            {[
+              ["Périmètre écrit", "Livrables, délais, révisions et exclusions sont précisés dans le devis."],
+              ["Accès clarifiés", "Domaine, hébergement, comptes et données : propriété et récupération sont définies."],
+              ["Assistance cadrée", "Les interventions et délais de réponse suivent le contrat, sans promesse de support illimité."],
+            ].map(([title, text]) => <div key={title} className="border-t-2 border-primary pt-4"><h3 className="text-sm font-extrabold">{title}</h3><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{text}</p></div>)}
+          </div>
+          <a href="#contact" className="mt-9 inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground">Parler de mon projet <ArrowRight className="size-4" /></a>
         </div>
       </div>
     </section>
@@ -199,23 +176,20 @@ export function Why() {
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="mx-auto max-w-3xl px-5 py-24 lg:px-8">
-      <SectionHead center eyebrow="FAQ" title="Questions fréquentes" />
-      <div className="mt-12 space-y-3">
-        {faqs.map((f, i) => {
-          const isOpen = open === i;
-          return (
-            <div key={f.q} className={cn("rounded-2xl border bg-card transition", isOpen ? "border-primary/30 shadow-soft" : "border-border")}>
-              <h3>
-                <button type="button" aria-expanded={isOpen} aria-controls={`faq-${i}`} onClick={() => setOpen(isOpen ? null : i)} className="flex w-full items-center justify-between gap-4 p-5 text-left font-semibold">
-                  {f.q}
-                  <Plus className={cn("size-5 shrink-0 text-primary transition-transform", isOpen && "rotate-45")} />
-                </button>
-              </h3>
-              <div id={`faq-${i}`} hidden={!isOpen} className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">{f.a}</div>
-            </div>
-          );
-        })}
+    <section id="faq" className="mx-auto max-w-[90rem] px-5 py-20 sm:px-8 lg:py-28">
+      <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+        <SectionHead eyebrow="Questions fréquentes" title="Avant de nous confier votre projet." sub="Des réponses directes aux questions qui comptent avant de démarrer." />
+        <div className="border-t border-night/20">
+          {faqs.map((faq, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={faq.q} className="border-b border-border">
+                <h3><button type="button" aria-expanded={isOpen} aria-controls={`faq-${i}`} onClick={() => setOpen(isOpen ? null : i)} className="flex min-h-16 w-full items-center justify-between gap-4 py-5 text-left text-sm font-extrabold sm:text-base">{faq.q}<Plus className={cn("size-5 shrink-0 text-primary transition-transform", isOpen && "rotate-45")} /></button></h3>
+                <div id={`faq-${i}`} hidden={!isOpen} className="max-w-2xl pb-6 pr-8 text-sm leading-relaxed text-muted-foreground">{faq.a}</div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
