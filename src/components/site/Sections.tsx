@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Info, MessageCircle, Plus } from "lucide-react";
-import { coreServices, extraServices, offers, steps, faqs, situations, audiences, serviceCta, transparency } from "./content";
+import { coreServices, extraServices, domains, offers, steps, faqs, situations, audiences, serviceCta, transparency } from "./content";
 import { Reveal, SectionHead } from "./Reveal";
 import { cn } from "@/lib/utils";
 import { Photo, PortfolioGrid, ServiceVisual, photos } from "./Visuals";
@@ -145,6 +145,43 @@ export function Services() {
           );
         })}
       </div>
+    </section>
+  );
+}
+
+export function Domains() {
+  return (
+    <section id="domaines" className="mx-auto max-w-[90rem] scroll-mt-20 px-5 py-20 sm:px-8 lg:py-28">
+      <div className="grid gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+        <SectionHead eyebrow="Nos domaines d'intervention" title="Dix expertises, une même exigence." />
+        <p className="max-w-xl text-sm leading-relaxed text-muted-foreground lg:ml-auto">De la première présence en ligne à l&apos;entretien de vos outils, chaque domaine est mobilisé selon votre besoin réel, jamais par défaut.</p>
+      </div>
+      <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+        {domains.map((domain, i) => (
+          <li key={domain.title}>
+            <Reveal delay={(i % 5) * 50} className="group flex h-full items-start gap-4 bg-card p-5 transition-colors hover:bg-night hover:text-night-foreground sm:flex-col sm:gap-6 sm:p-6">
+              <span className="grid size-11 shrink-0 place-items-center bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <domain.icon className="size-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold text-muted-foreground group-hover:text-night-foreground/50">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-1 text-base font-extrabold leading-snug tracking-tight">{domain.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground group-hover:text-night-foreground/65">{domain.desc}</p>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+      <Reveal className="mt-6 flex flex-col gap-6 bg-night p-6 text-night-foreground sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-success">Besoin spécifique</p>
+          <p className="mt-3 text-base leading-relaxed text-night-foreground/85 sm:text-lg">Vous avez un besoin numérique particulier ? Nous étudions également les demandes spécifiques et les solutions sur mesure, selon leur faisabilité, les outils disponibles et les objectifs de votre projet.</p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-3 min-[420px]:flex-row">
+          <a href="#contact" data-service="Besoin spécifique / solution sur mesure" className="inline-flex min-h-12 items-center justify-center gap-2 bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90">Décrire mon besoin <ArrowRight className="size-4" /></a>
+          <a href={whatsappUrl("Bonjour Kora Digital, j'ai un besoin numérique spécifique : ")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 border border-night-foreground/25 px-6 py-3 text-sm font-bold transition hover:border-success hover:text-success"><MessageCircle className="size-4" /> WhatsApp</a>
+        </div>
+      </Reveal>
     </section>
   );
 }

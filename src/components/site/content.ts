@@ -1,5 +1,5 @@
 import {
-  Globe, ShoppingBag, MessageCircle, Wrench, Gauge, Clapperboard, Search, Mail, Send, CreditCard,
+  Globe, ShoppingBag, MessageCircle, Wrench, Gauge, Clapperboard, Search, Mail, Send, CreditCard, Palette,
   type LucideIcon,
 } from "lucide-react";
 
@@ -112,6 +112,19 @@ export const situations: Situation[] = [
     after: ["Mises à jour et vérifications planifiées", "Sauvegardes selon le plan choisi", "Accès documentés et clarifiés"],
     serviceId: "maintenance", benefit: "Des outils entretenus, dans un cadre défini.", cta: "Fiabiliser mes outils", photo: "studio",
   },
+];
+
+export const domains: { icon: LucideIcon; title: string; desc: string }[] = [
+  { icon: Globe, title: "Sites vitrines professionnels", desc: "Présenter votre activité et être contacté facilement." },
+  { icon: ShoppingBag, title: "Boutiques e-commerce simples", desc: "Un catalogue clair pour présenter et vendre vos produits." },
+  { icon: MessageCircle, title: "Parcours de commande WhatsApp", desc: "Des demandes complètes, des échanges mieux organisés." },
+  { icon: Palette, title: "Identité visuelle et branding", desc: "Une image cohérente sur tous vos supports." },
+  { icon: Clapperboard, title: "Création de contenus visuels", desc: "Visuels et vidéos courtes pour vos réseaux." },
+  { icon: Gauge, title: "Optimisation et refonte de sites", desc: "Un site existant plus rapide, plus clair, plus actuel." },
+  { icon: Search, title: "SEO et visibilité locale", desc: "Être trouvé plus facilement par les clients proches." },
+  { icon: CreditCard, title: "Solutions de paiement et intégrations", desc: "Étudiées selon le prestataire et la compatibilité." },
+  { icon: Send, title: "Automatisation et communication digitale", desc: "Emails, SMS et messages automatisés, avec consentement." },
+  { icon: Wrench, title: "Maintenance et solutions sur mesure", desc: "Suivi technique, accompagnement et besoins spécifiques." },
 ];
 
 export const audiences = ["Commerçants", "Restaurants", "Prestataires de services", "Entrepreneurs", "PME", "Marques"];

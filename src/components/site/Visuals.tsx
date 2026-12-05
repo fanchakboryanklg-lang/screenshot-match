@@ -89,7 +89,7 @@ export function MaintenanceVisual({ className }: { className?: string }) {
 
 export function ServiceVisual({ id }: { id: string }) {
   if (id === "vitrine") return <BrowserMockup />;
-  if (id === "boutique") return <div className="grid grid-cols-[minmax(0,1fr)_38%] items-end gap-3 bg-secondary p-4 sm:p-8"><BrowserMockup boutique /><ShopPhone className="-mb-8 sm:-mb-12" /></div>;
+  if (id === "boutique") return <div className="relative bg-secondary p-4 pb-10 sm:p-8 sm:pb-14"><BrowserMockup boutique className="w-[86%]" /><ShopPhone className="absolute bottom-4 right-4 w-[30%] max-w-[9.5rem] sm:bottom-6 sm:right-6" /></div>;
   if (id === "whatsapp") return <WhatsAppFlow className="border border-night-foreground/15" />;
   return <MaintenanceVisual />;
 }
@@ -105,7 +105,7 @@ const portfolio = [
 
 function PortfolioVisual({ kind }: { kind: typeof portfolio[number]["kind"] }) {
   if (kind === "site") return <BrowserMockup />;
-  if (kind === "shop") return <div className="grid min-h-[19rem] place-items-center bg-secondary p-5"><ShopPhone className="w-44" /></div>;
+  if (kind === "shop") return <div className="grid aspect-[4/3] place-items-center bg-secondary p-5"><ShopPhone className="w-32 sm:w-36" /></div>;
   if (kind === "whatsapp") return <WhatsAppFlow />;
   if (kind === "product") return <div className="relative aspect-[4/3]"><Photo src={photos.boutique} alt="Collection de vêtements en boutique" /><div className="absolute bottom-4 left-4 bg-card p-3 text-card-foreground"><p className="text-[8px] uppercase tracking-widest text-primary">Collection</p><p className="mt-1 text-sm font-extrabold">Le produit au centre.</p></div></div>;
   if (kind === "catalog") return <div className="grid aspect-[4/3] grid-cols-2 bg-card"><Photo src={photos.products} alt="Présentation de fruits et légumes" /><div className="flex flex-col justify-center p-4"><p className="text-[9px] uppercase tracking-widest text-primary">Catalogue</p><p className="mt-2 text-lg font-extrabold leading-tight">Des offres lisibles.</p><p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">Produits, informations et prise de contact réunis dans un même parcours.</p></div></div>;
