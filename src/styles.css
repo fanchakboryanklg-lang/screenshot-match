@@ -111,8 +111,37 @@ img { background-color: var(--color-muted); }
   &.is-visible { opacity: 1; transform: none; }
 }
 
+/* Headline words rise in once, staggered via inline animation-delay. */
+@keyframes word-rise {
+  from { opacity: 0; transform: translateY(0.55em) rotate(1.5deg); }
+  to { opacity: 1; transform: none; }
+}
+@utility animate-word {
+  display: inline-block;
+  opacity: 0;
+  animation: word-rise .85s cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+/* Cut-paper "assembly": stepped timing gives a restrained stop-motion feel. */
+@keyframes assemble {
+  0% { opacity: 0; transform: translateY(var(--ay, 22px)) rotate(var(--ar, -8deg)) scale(.92); }
+  100% { opacity: 1; transform: rotate(var(--rf, 0deg)); }
+}
+@utility animate-assemble {
+  opacity: 0;
+  animation: assemble .6s steps(5, end) forwards;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@utility animate-float { animation: float-y 8s ease-in-out 1.2s 4; }
+@utility animate-float-late { animation: float-y 9s ease-in-out 2s 4 reverse; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  .reveal, .animate-word, .animate-assemble { opacity: 1; transform: none; }
+  .animate-assemble { transform: rotate(var(--rf, 0deg)); }
 }

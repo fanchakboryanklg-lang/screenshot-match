@@ -5,8 +5,8 @@ import { Problems, Services, Portfolio, Extras, Offers, Method, Why, Faq } from 
 import { Contact } from "@/components/site/Contact";
 import { Footer, WhatsAppFab } from "@/components/site/Footer";
 
-const title = "Kora Digital | Sites web, boutiques et parcours WhatsApp";
-const description = "Kora Digital aide les commerçants, entrepreneurs et PME à présenter leurs offres, organiser leurs commandes WhatsApp et simplifier leur présence digitale.";
+const title = "Kora Digital | Sites vitrines, boutiques et WhatsApp Business au Tchad";
+const description = "Agence digitale pour commerçants, entrepreneurs et PME du Tchad et d'Afrique francophone : sites vitrines, boutiques simples, parcours de commande WhatsApp et maintenance encadrée.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
