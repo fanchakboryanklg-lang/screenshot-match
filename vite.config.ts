@@ -15,4 +15,13 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      // v0 sandbox previews are served from *.vercel.run / *.v0.build; the subdomain changes per workspace.
+      allowedHosts: ["sb-42rkhwwp4alh.vercel.run", ".vercel.run", ".v0.build"],
+    },
+    preview: {
+      allowedHosts: ["sb-42rkhwwp4alh.vercel.run", ".vercel.run", ".v0.build"],
+    },
+  },
 });
