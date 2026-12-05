@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
-import { Problems, Services, Portfolio, Extras, Offers, Method, Why, Faq } from "@/components/site/Sections";
+import { Problems, Services, Domains, Portfolio, Extras, Offers, Method, Why, Faq } from "@/components/site/Sections";
 import { Contact } from "@/components/site/Contact";
 import { Footer, WhatsAppFab } from "@/components/site/Footer";
 
-const title = "Kora Digital | Sites web, boutiques et parcours WhatsApp";
-const description = "Kora Digital aide les commerçants, entrepreneurs et PME à présenter leurs offres, organiser leurs commandes WhatsApp et simplifier leur présence digitale.";
+const title = "Kora Digital | Agence digitale en Afrique francophone";
+const description = "Agence digitale pour commerçants, entrepreneurs et PME d'Afrique francophone : sites vitrines, boutiques simples, parcours de commande WhatsApp, branding, SEO et maintenance encadrée.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,6 +30,7 @@ function Index() {
         <Hero />
         <Problems />
         <Services />
+        <Domains />
         <Portfolio />
         <Extras />
         <Offers />
